@@ -49,6 +49,10 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(SENTENCE + "\n")
+    with open(path, "r", encoding="utf-8", newline="\n") as handle:
+        written = handle.read()
+    if written != SENTENCE + "\n":
+        raise SystemExit("error: entry.txt does not match the sentence")
     return 0
 
 
